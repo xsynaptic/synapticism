@@ -1,6 +1,5 @@
-import type { Edge, Node, NodeChange } from '@xyflow/react';
+import type { Edge, Node, NodeChangeset } from '@xyflow/react';
 
-import { applyNodeChanges } from '@xyflow/react';
 import { create } from 'zustand';
 
 import type { EdgeRoute, LayoutResult } from '#glitch-graph/canvas/layout.ts';
@@ -25,7 +24,7 @@ interface GraphChange {
 }
 
 interface FlowState {
-	applyNodeChanges: (changes: Array<NodeChange<FlowNode>>) => void;
+	applyNodeChanges: (changes: NodeChangeset<FlowNode>) => void;
 	clearFocusRequest: () => void;
 	commitLayout: (result: LayoutResult) => void;
 	edges: Array<FlowEdge>;
@@ -54,10 +53,10 @@ export const useFlowStore = create<FlowState>()((set) => {
 
 	return {
 		applyNodeChanges: (changes) => {
-			const hasResize = changes.some((change) => change.type === 'dimensions');
+			const hasResize = changes.getByType('dimensions').length > 0;
 
 			set(({ nodes, sizeVersion }) => ({
-				nodes: applyNodeChanges(changes, nodes),
+				nodes: changes.applyTo(nodes),
 				sizeVersion: hasResize ? sizeVersion + 1 : sizeVersion,
 			}));
 		},

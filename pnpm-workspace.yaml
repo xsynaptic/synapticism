@@ -17,6 +17,11 @@ minimumReleaseAgeExclude:
 ignoredOptionalDependencies:
   - fallow-type-aware
 
+# knip 6.50 honours the root .gitignore, misses packages/content/.mdxlintrc.mjs and flags its devDependencies; held at 6.49.0
+updateConfig:
+  ignoreDependencies:
+    - knip
+
 overrides:
   '@napi-rs/wasm-runtime@1.2.4>@emnapi/runtime': 1.11.3
 

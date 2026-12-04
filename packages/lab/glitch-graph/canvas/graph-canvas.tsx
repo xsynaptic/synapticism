@@ -11,8 +11,8 @@ import {
 	ReactFlow,
 	useNodesInitialized,
 	useReactFlow,
-	useStore,
-	useStoreApi,
+	useReactFlowStoreApi,
+	useViewportStore,
 	ViewportPortal,
 } from '@xyflow/react';
 import { useEffect, useRef } from 'react';
@@ -34,7 +34,10 @@ const edgeTypes = { routed: RoutedEdge } satisfies EdgeTypes;
 // The dense preset only fits whole below the usual floor, and zooming out again should not snap back
 const minZoom = 0.1;
 
-const fitViewOptions = { maxZoom: 1, padding: 0.08 };
+const fitViewOptions = { maxZoom: 1, padding: '3.7%' } as const;
+
+// The site is light-only, and React Flow otherwise follows the OS colour scheme
+const colorMode = 'light';
 
 const readableZoom = 0.7;
 
@@ -68,6 +71,7 @@ export function GraphCanvas() {
 				edgesFocusable={false}
 				edgeTypes={edgeTypes}
 				elementsSelectable={false}
+				forceColorMode={colorMode}
 				maxZoom={maxZoom}
 				minZoom={minZoom}
 				nodes={nodes}
@@ -195,8 +199,8 @@ function useFocusRequest(canvasRef: RefObject<HTMLDivElement | null>) {
 }
 
 function useMaxZoom(nodes: Array<FlowNode>) {
-	const width = useStore((state) => state.width);
-	const height = useStore((state) => state.height);
+	const width = useViewportStore((state) => state.width);
+	const height = useViewportStore((state) => state.height);
 
 	if (width === 0 || height === 0 || nodes.length === 0) return 1;
 
@@ -220,7 +224,7 @@ function useMeasuredLayout() {
 	const structureSignature = useGraphStore((state) => getStructureSignature(state.graph));
 	const nodesInitialized = useNodesInitialized();
 	const { getNodes, setViewport } = useReactFlow<FlowNode, FlowEdge>();
-	const storeApi = useStoreApi<FlowNode, FlowEdge>();
+	const { viewportStore } = useReactFlowStoreApi<FlowNode, FlowEdge>();
 	const layoutRef = useRef({ sequence: 0, signature: '' });
 
 	useEffect(() => {
@@ -253,7 +257,7 @@ function useMeasuredLayout() {
 
 			if (hasLayout) return;
 
-			const { height, width } = storeApi.getState();
+			const { height, width } = viewportStore.getState();
 
 			void setViewport(getInitialViewport(useFlowStore.getState().nodes, width, height));
 		});
@@ -264,8 +268,8 @@ function useMeasuredLayout() {
 		nodesInitialized,
 		setViewport,
 		sizeVersion,
-		storeApi,
 		structureSignature,
+		viewportStore,
 	]);
 }
 

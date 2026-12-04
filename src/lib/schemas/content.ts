@@ -14,7 +14,7 @@ const descriptionCharacterLength = 30;
 const DescriptionSchema = z
 	.string()
 	.min(descriptionCharacterLength, {
-		message: `Descriptions must be ${String(descriptionCharacterLength)} or more characters long.`,
+		error: `Descriptions must be ${String(descriptionCharacterLength)} or more characters long.`,
 	})
 	.transform((value) => value.trim());
 
@@ -25,7 +25,7 @@ export const DateStringSchema = z
 	.refine(
 		(value) =>
 			!Number.isNaN((value instanceof Date ? value : parseFrontmatterDate(value)).getTime()),
-		{ message: 'Invalid date. Use ISO 8601, for example 2026-06-08 or 2026-06-08T14:30:00Z.' },
+		{ error: 'Invalid date. Use ISO 8601, for example 2026-06-08 or 2026-06-08T14:30:00Z.' },
 	)
 	.transform((value) => (value instanceof Date ? value : parseFrontmatterDate(value)));
 
