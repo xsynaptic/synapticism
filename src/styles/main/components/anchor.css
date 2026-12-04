@@ -26,6 +26,11 @@
 	}
 }
 
+/* Footnote markers read as bracketed numbers, not underlined links */
+.anchor-scope :is([data-footnote-ref], [data-footnote-backref]) {
+	text-decoration-line: none;
+}
+
 .anchor-accent {
 	--anchor-accent-ink: var(--color-accent-600);
 	--anchor-accent-ink-hover: var(--color-highlight-500);

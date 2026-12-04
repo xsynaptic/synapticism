@@ -285,7 +285,6 @@
 .prose-x [data-footnote-ref],
 .prose-x [data-footnote-backref] {
 	font-weight: var(--font-weight-medium);
-	text-decoration-line: none;
 	user-select: none;
 }
 
