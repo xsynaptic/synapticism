@@ -139,11 +139,11 @@
 	align-items: center;
 	padding: 0.3rem 0.6rem;
 	cursor: default;
-	outline: none;
 }
 
 .gg-select-item[data-highlighted],
 .gg-menu-item[data-highlighted] {
+	outline: 2px solid transparent;
 	background: var(--gg-accent-soft);
 }
 

@@ -1,5 +1,5 @@
 /* Typography only; ProseBody picks the frame, content-column or .prose-bleed below */
-.prose-x {
+.prose-base {
 	--anchor-ink: var(--color-accent-600);
 	--anchor-ink-hover: var(--color-highlight-500);
 
@@ -8,27 +8,27 @@
 	color: var(--color-primary-700);
 }
 
-/* Absolute, not em: this lands on the same element as .prose-x, where an em would resolve against the parent
-   Must follow .prose-x: same specificity, so source order decides */
+/* Absolute, not em: this lands on the same element as .prose-base, where an em would resolve against the parent
+   Must follow .prose-base: same specificity, so source order decides */
 .prose-compact {
 	font-size: var(--text-sm);
 }
 
 @variant md {
-	.prose-x:not(.prose-compact) {
+	.prose-base:not(.prose-compact) {
 		font-size: var(--text-xl);
 	}
 }
 
-.prose-x > * {
-	max-width: var(--prose-measure);
+.prose-base > * {
+	max-width: var(--spacing-measure);
 }
 
-.prose-x > .expressive-code,
-.prose-x > figure,
-.prose-x > .content-image,
-.prose-x > pre,
-.prose-x > table {
+.prose-base > .expressive-code,
+.prose-base > figure,
+.prose-base > .content-image,
+.prose-base > pre,
+.prose-base > table {
 	max-width: none;
 }
 
@@ -51,83 +51,83 @@
 	grid-column: content;
 }
 
-.prose-x > * + * {
+.prose-base > * + * {
 	margin-top: 1.2em;
 }
 
-.prose-x > * + :is(h1, h2, h3, h4) {
+.prose-base > * + :is(h1, h2, h3, h4) {
 	margin-top: 2em;
 }
 
-.prose-x > :is(h1, h2, h3, h4) + * {
+.prose-base > :is(h1, h2, h3, h4) + * {
 	margin-top: 0.5em;
 }
 
-.prose-x :is(h1, h2, h3, h4) {
+.prose-base :is(h1, h2, h3, h4):where(:not(.not-prose, .not-prose *)) {
 	font-family: var(--font-display);
-	font-weight: 600;
+	font-weight: var(--font-weight-semibold);
 	color: var(--color-primary-900);
 	text-wrap: balance;
 }
 
-.prose-x h1 {
+.prose-base h1:where(:not(.not-prose, .not-prose *)) {
 	font-size: 1.875em;
 	line-height: var(--leading-tight);
 	letter-spacing: -0.015em;
 }
 
-.prose-x h2 {
+.prose-base h2:where(:not(.not-prose, .not-prose *)) {
 	font-size: 1.5em;
 	line-height: var(--leading-tight);
 	letter-spacing: -0.01em;
 }
 
-.prose-x h3 {
+.prose-base h3:where(:not(.not-prose, .not-prose *)) {
 	font-size: 1.25em;
 	line-height: var(--leading-snug);
 }
 
-.prose-x h4 {
+.prose-base h4:where(:not(.not-prose, .not-prose *)) {
 	font-size: 1.125em;
 	line-height: var(--leading-snug);
 }
 
-.prose-x strong {
-	font-weight: 600;
+.prose-base strong:where(:not(.not-prose, .not-prose *)) {
+	font-weight: var(--font-weight-semibold);
 	color: var(--color-primary-800);
 }
 
-.prose-x :any-link :is(strong, code) {
+.prose-base :any-link :is(strong, code):where(:not(.not-prose, .not-prose *)) {
 	color: inherit;
 }
 
-.prose-x em {
+.prose-base em:where(:not(.not-prose, .not-prose *)) {
 	font-style: italic;
 }
 
-.prose-x :is(ul, ol) {
+.prose-base :is(ul, ol):where(:not(.not-prose, .not-prose *)) {
 	padding-inline-start: 1.5rem;
 }
 
-.prose-x ul {
+.prose-base ul:where(:not(.not-prose, .not-prose *)) {
 	list-style: disc;
 }
 
-.prose-x ol {
+.prose-base ol:where(:not(.not-prose, .not-prose *)) {
 	list-style: decimal;
 }
 
-.prose-x li::marker {
+.prose-base li:where(:not(.not-prose, .not-prose *))::marker {
 	font-size: var(--text-sm);
 	color: var(--color-primary-400);
 }
 
-.prose-x li + li,
-.prose-x li > :is(ul, ol) {
+.prose-base li + li:where(:not(.not-prose, .not-prose *)),
+.prose-base li > :is(ul, ol):where(:not(.not-prose, .not-prose *)) {
 	margin-top: 0.4em;
 }
 
-.prose-x blockquote {
+.prose-base blockquote:where(:not(.not-prose, .not-prose *)) {
 	position: relative;
 	padding-inline-start: 1.25rem;
 	font-family: var(--font-display);
@@ -136,7 +136,7 @@
 	color: var(--color-primary-500);
 }
 
-.prose-x blockquote::before {
+.prose-base blockquote:where(:not(.not-prose, .not-prose *))::before {
 	position: absolute;
 	inset-inline-start: -0.15rem;
 	font-size: 3em;
@@ -146,11 +146,11 @@
 	content: '\201C';
 }
 
-.prose-x blockquote p + p {
+.prose-base blockquote p + p:where(:not(.not-prose, .not-prose *)) {
 	margin-top: 0.8em;
 }
 
-.prose-x :not(pre) > code {
+.prose-base :not(pre) > code:where(:not(.not-prose, .not-prose *)) {
 	padding: 0.15em 0.35em;
 	font-family: var(--font-mono);
 	font-size: 0.875em;
@@ -159,45 +159,45 @@
 	border-radius: var(--radius-sm);
 }
 
-.prose-x > table {
+.prose-base > table {
 	display: block;
 	overflow-x: auto;
 }
 
-.prose-x table {
+.prose-base table:where(:not(.not-prose, .not-prose *)) {
 	font-size: var(--text-sm);
 	line-height: var(--text-sm--line-height);
 	border-collapse: collapse;
 }
 
-.prose-x :is(th, td) {
+.prose-base :is(th, td):where(:not(.not-prose, .not-prose *)) {
 	padding: 0.5em 0.75em;
 	vertical-align: top;
 	text-align: start;
 	border-bottom: 1px solid var(--color-primary-200);
 }
 
-.prose-x th {
-	font-weight: 600;
+.prose-base th:where(:not(.not-prose, .not-prose *)) {
+	font-weight: var(--font-weight-semibold);
 	color: var(--color-primary-900);
 }
 
-.prose-x thead th {
+.prose-base thead th:where(:not(.not-prose, .not-prose *)) {
 	border-bottom: 2px solid var(--color-primary-300);
 }
 
-.prose-x hr {
+.prose-base hr:where(:not(.not-prose, .not-prose *)) {
 	height: 1px;
 	margin-block: 2.5em;
 	background-color: var(--color-primary-200);
 	border: none;
 }
 
-.prose-x img {
+.prose-base img:where(:not(.not-prose, .not-prose *)) {
 	border-radius: var(--radius-xs);
 }
 
-.prose-x figcaption {
+.prose-base figcaption:where(:not(.not-prose, .not-prose *)) {
 	margin-top: 0.6em;
 	font-family: var(--font-mono);
 	font-size: var(--text-xs);
@@ -206,40 +206,40 @@
 }
 
 /* Full measure on phones, where a float would squeeze the text into a sliver */
-.prose-x > .content-image[data-align] {
-	max-width: var(--prose-measure);
+.prose-base > .content-image[data-align] {
+	max-width: var(--spacing-measure);
 }
 
 /* Zero top margin lines the float up with the first line of the text beside it */
 @variant sm {
 	/* Centered in .prose-bleed: grid items cannot float */
-	.prose-x > .content-image[data-align] {
+	.prose-base > .content-image[data-align] {
 		width: 18rem;
 		margin-inline: auto;
 	}
 
-	.prose-x:not(.prose-bleed) > .content-image[data-align] {
+	.prose-base:not(.prose-bleed) > .content-image[data-align] {
 		margin-top: 0;
 		margin-bottom: 1em;
 	}
 
-	.prose-x:not(.prose-bleed) > .content-image[data-align='left'] {
+	.prose-base:not(.prose-bleed) > .content-image[data-align='left'] {
 		float: left;
 		margin-inline: 0 1.5em;
 	}
 
-	.prose-x:not(.prose-bleed) > .content-image[data-align='right'] {
+	.prose-base:not(.prose-bleed) > .content-image[data-align='right'] {
 		float: right;
 		margin-inline: 1.5em 0;
 	}
 }
 
 /* Unlike media figures, quotations stay at the reading measure */
-.prose-x > figure.quotation {
-	max-width: var(--prose-measure);
+.prose-base > figure.quotation {
+	max-width: var(--spacing-measure);
 }
 
-.prose-x .quotation figcaption {
+.prose-base .quotation figcaption {
 	padding-inline-start: 1.5rem;
 	font-family: inherit;
 	font-size: var(--text-sm);
@@ -247,48 +247,49 @@
 	text-align: start;
 }
 
-.prose-x > .footnotes {
+.prose-base > .footnotes {
 	margin-top: 3em;
 	font-size: var(--text-sm);
 	line-height: var(--leading-relaxed);
 	color: var(--color-primary-600);
 }
 
-.prose-x > .footnotes ol {
-	max-width: var(--prose-measure);
+.prose-base > .footnotes ol {
+	max-width: var(--spacing-measure);
 }
 
-.prose-x > .footnotes ol li::marker {
+.prose-base > .footnotes ol li::marker {
 	font-size: var(--text-xs);
 	font-style: italic;
 }
 
-.prose-x .footnotes li p {
+.prose-base .footnotes li p {
 	margin: 0;
 }
 
-.prose-x [data-footnote-ref]::before,
-.prose-x [data-footnote-ref]::after {
+.prose-base [data-footnote-ref]::before,
+.prose-base [data-footnote-ref]::after {
 	font-weight: var(--font-weight-light);
 	color: var(--color-accent-300);
 }
 
-.prose-x [data-footnote-ref]::before {
+.prose-base [data-footnote-ref]::before {
 	margin-inline-start: 1px;
 	content: '[';
 }
 
-.prose-x [data-footnote-ref]::after {
+.prose-base [data-footnote-ref]::after {
 	content: ']';
 }
 
-.prose-x [data-footnote-ref],
-.prose-x [data-footnote-backref] {
+.prose-base [data-footnote-ref],
+.prose-base [data-footnote-backref] {
 	font-weight: var(--font-weight-medium);
 	user-select: none;
 }
 
-.prose-bleed > :is(figure:not(.quotation, [data-align]), video, iframe, astro-island) {
+.prose-bleed > :is(figure:not(.quotation, [data-align]), video, iframe),
+.prose-bleed > astro-island > * {
 	grid-column: full;
 	max-width: none;
 }

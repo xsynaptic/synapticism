@@ -16,7 +16,7 @@ const subtitle = await renderSlot(Astro.slots, 'header-subtitle');
 ---
 
 <div class:list={['content-column mb-2 pb-2', className]}>
-	<div class:list={['pt-6 md:pt-10', { 'site-shell-title': isLeading }]}>
+	<div class:list={[{ 'site-shell-title': isLeading }, 'pt-6 md:pt-10']}>
 		<EntryTitle as="h1" data-pagefind-ignore={true} href={href} rel="bookmark">
 			{title}
 		</EntryTitle>

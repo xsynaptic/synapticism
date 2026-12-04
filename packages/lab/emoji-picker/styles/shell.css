@@ -26,8 +26,8 @@ emoji-picker {
 	border-radius: var(--radius-md);
 }
 
-/* Prose sets its own faces on these, and form controls skip inheritance */
-emoji-picker :is(h2, code, kbd, button, input) {
+/* Preflight gives these the mono face */
+emoji-picker :is(code, kbd) {
 	font-family: inherit;
 }
 
@@ -69,13 +69,13 @@ emoji-picker[data-size='large'] {
 	padding-inline-end: calc(var(--spacing) * 10);
 	font-size: var(--text-base);
 	color: var(--ep-ink);
-	outline: none;
 	background: var(--ep-well);
 	border: 1px solid transparent;
 	border-radius: var(--radius-sm);
 }
 
 .ep-search input:focus-visible {
+	outline: 2px solid transparent;
 	background: var(--ep-surface);
 	border-color: var(--color-accent-400);
 }
@@ -108,7 +108,6 @@ emoji-picker[data-size='large'] {
 	padding: 0;
 	color: var(--ep-ink-muted);
 	cursor: pointer;
-	outline: none;
 	background: transparent;
 	border: 0;
 	border-radius: var(--radius-sm);
@@ -117,6 +116,7 @@ emoji-picker[data-size='large'] {
 
 .ep-search-clear:focus-visible {
 	color: var(--ep-ink);
+	outline: 2px solid transparent;
 	box-shadow: inset 0 0 0 2px var(--color-accent-400);
 }
 
@@ -131,7 +131,7 @@ emoji-picker[data-size='large'] {
 }
 
 @media (hover: hover) {
-	/* fallow-ignore-next-line css-selector-complexity */
+	/* fallow-ignore-next-line css-selector-complexity -- the hint reads field state with no script */
 	.ep-search:has(input:placeholder-shown):not(:focus-within) kbd {
 		display: block;
 	}
@@ -152,7 +152,6 @@ emoji-picker[data-size='large'] {
 	font-family: var(--emoji-picker-font);
 	line-height: 1;
 	cursor: pointer;
-	outline: none;
 	background: transparent;
 	border: 0;
 	border-radius: var(--radius-xs);
@@ -172,6 +171,7 @@ emoji-picker[data-size='large'] {
 }
 
 .ep-size button:focus-visible {
+	outline: 2px solid transparent;
 	box-shadow: inset 0 0 0 2px var(--color-accent-400);
 }
 
@@ -184,7 +184,6 @@ emoji-picker[data-size='large'] {
 	font-size: var(--text-xl);
 	line-height: 1;
 	cursor: pointer;
-	outline: none;
 	background: var(--ep-well);
 	border: 0;
 	border-radius: var(--radius-sm);
@@ -192,6 +191,7 @@ emoji-picker[data-size='large'] {
 }
 
 .ep-tone-button:focus-visible {
+	outline: 2px solid transparent;
 	box-shadow: inset 0 0 0 2px var(--color-accent-400);
 }
 
@@ -245,7 +245,6 @@ emoji-picker[data-searching] .ep-categories {
 	line-height: 1;
 	text-decoration: none;
 	user-select: none;
-	outline: none;
 	border-bottom: 2px solid transparent;
 	opacity: 0.55;
 	filter: grayscale(1);
@@ -253,7 +252,9 @@ emoji-picker[data-searching] .ep-categories {
 	-webkit-tap-highlight-color: transparent;
 }
 
+/* stylelint-disable-next-line a11y/no-outline-none -- the well background marks focus; the outline is for forced colours */
 .ep-categories a:focus-visible {
+	outline: 2px solid transparent;
 	background: var(--ep-well);
 	opacity: 1;
 	filter: none;
@@ -319,7 +320,6 @@ emoji-picker[data-searching] .ep-categories {
 	margin-inline-end: calc(var(--spacing) * -2);
 	color: var(--ep-ink-muted);
 	cursor: pointer;
-	outline: none;
 	background: transparent;
 	border: 0;
 	border-radius: var(--radius-sm);
@@ -328,6 +328,7 @@ emoji-picker[data-searching] .ep-categories {
 
 .ep-recents-clear:focus-visible {
 	color: var(--ep-ink);
+	outline: 2px solid transparent;
 	box-shadow: inset 0 0 0 2px var(--color-accent-400);
 }
 
@@ -368,7 +369,7 @@ emoji-picker[data-searching] .ep-categories {
 }
 
 /* A jump otherwise flashed the landing section blank on a phone */
-.ep-group.ep-jump-target {
+.ep-group[data-jump-target] {
 	content-visibility: visible;
 }
 

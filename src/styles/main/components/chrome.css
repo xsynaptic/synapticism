@@ -1,3 +1,4 @@
+/* Hooks: .skip-link, top-button, .progress-bar; main-skip-link.astro, main-top-button.astro, progress-*.astro */
 .skip-link a {
 	inset-inline-start: 0;
 	translate: 0 -100vh;
@@ -40,11 +41,11 @@ top-button:not(:defined) {
 	width: 100%;
 	pointer-events: none;
 	opacity: 0;
-	transform: translate3d(0, 0, 0) scaleX(var(--progress, 0));
 	transform-origin: 0;
+	scale: var(--progress, 0) 1;
 	transition:
 		opacity 150ms 300ms ease-in,
-		transform 300ms ease-out;
+		scale 300ms ease-out;
 }
 
 .progress-bar[data-active] {

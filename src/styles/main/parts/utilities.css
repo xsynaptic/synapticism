@@ -16,9 +16,13 @@
 	background-size: cover;
 }
 
+/* Reaches into its links so an accent link on the dark band still reads light */
 @utility anchor-ink-on-dark {
-	--anchor-ink: var(--color-white);
-	--anchor-ink-hover: var(--color-primary-300);
+	&,
+	& .anchor {
+		--anchor-ink: var(--color-white);
+		--anchor-ink-hover: var(--color-primary-300);
+	}
 }
 
 @utility anchor-ink-muted {
@@ -29,6 +33,11 @@
 @utility anchor-ink-highlight {
 	--anchor-ink: var(--color-highlight-500);
 	--anchor-ink-hover: var(--color-highlight-600);
+}
+
+@utility anchor-ink-soft {
+	--anchor-ink: var(--color-primary-600);
+	--anchor-ink-hover: var(--color-primary-400);
 }
 
 @utility anchor-ink-title {

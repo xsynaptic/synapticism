@@ -162,9 +162,9 @@ class PressGesture {
 	}
 
 	#highlight(target: HTMLElement | undefined) {
-		this.#highlighted?.classList.remove('ep-pressed');
+		this.#highlighted?.removeAttribute('data-pressed');
 		this.#highlighted = target;
-		target?.classList.add('ep-pressed');
+		if (target) target.dataset.pressed = '';
 	}
 
 	// Touch pointers stay captured by the first cell

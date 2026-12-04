@@ -90,11 +90,6 @@
 	list-style: none;
 }
 
-/* The site's prose rules space list items apart */
-.gg-strip > li {
-	margin: 0;
-}
-
 .gg-strip-tile {
 	display: flex;
 	flex-direction: column;
@@ -155,22 +150,22 @@
 	flex-direction: column;
 	gap: 0.6rem;
 	align-items: flex-start;
-	max-width: calc(100vw - 2rem);
-	max-height: calc(100vh - 2rem);
+	max-width: calc(100% - 2rem);
+	max-height: calc(100dvh - 2rem);
 	padding: 0.75rem;
 	font-family: var(--gg-mono);
 	font-size: 0.8rem;
 	color: var(--gg-ink);
 	background: var(--gg-panel);
 	border-radius: var(--gg-radius);
-	transform: translate(-50%, -50%);
+	translate: -50% -50%;
 }
 
 /* Scrolls rather than scales, so one image pixel stays one screen pixel */
 .gg-viewer {
 	max-width: 100%;
 	min-height: 0;
-	max-height: calc(100vh - 9rem);
+	max-height: calc(100dvh - 9rem);
 	overflow: auto;
 	overscroll-behavior: contain;
 	cursor: grab;

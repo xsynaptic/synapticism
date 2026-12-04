@@ -3,10 +3,16 @@ import type { HTMLAttributes } from 'astro/types';
 
 import { renderSlot } from '#lib/utils/astro.ts';
 
+const underlineClasses = {
+	always: undefined,
+	hover: 'anchor-underline-hover',
+	none: 'anchor-underline-none',
+} as const;
+
 interface Props extends Omit<HTMLAttributes<'a'>, 'href'> {
 	accent?: boolean | undefined;
 	href: string;
-	underline?: 'always' | 'hover' | 'none' | undefined;
+	underline?: keyof typeof underlineClasses | undefined;
 }
 
 const { accent = false, class: className, href, underline = 'always', ...props } = Astro.props;
@@ -22,7 +28,7 @@ const hasIcon = Boolean(start) || Boolean(end);
 	class:list={[
 		'anchor',
 		accent ? 'anchor-accent' : undefined,
-		underline === 'always' ? undefined : `anchor-underline-${underline}`,
+		underlineClasses[underline],
 		hasIcon ? 'anchor-split' : undefined,
 		className,
 	]}

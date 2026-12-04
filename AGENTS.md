@@ -23,16 +23,9 @@ Add a line here only when an agent cannot see it in the repo or work it out quic
 
 ## Styling
 
-- Tailwind v4 is the base; prototype with it. Where its syntax turns arcane, or the atomic class is not already in the CSS output, write vanilla CSS.
-- Utilities inline by default. A rule in `src/styles/main/components/<component>.css` (registered in `main.css` under `layer(components)`) only when the selector or value cannot sit on the element: content not authored here (MDX, pagefind, maplibre), structural and state selectors, pseudo-elements carrying `content`, values with no theme step.
-- A decoration applied like a utility becomes a `@utility` in `parts/utilities.css`.
-- No `<style>` blocks; they sit outside the cascade layers. Lab CSS is the exception: unlayered on purpose, it ships inline through `?inline`.
-- A hook class carries only what the stylesheet targets, under a descriptive prefix naming that target. Microformat prefixes (`p-`, `h-`, `u-`, `dt-`, `e-`) stay out.
-- Stylesheets read tokens as `var(--…)`; `@apply` where it replaces a media query or composes a project `@utility`.
-- Stacking order is `--z-index-*`, applied as `z-*` utilities or `var()`.
+- `main.css` scans `components/`, `layouts/` and `pages/` only; a directory left off that list gets no utilities. A sheet compiled on its own (lab `?inline`, Pagefind `?url`) keeps the Tailwind default tokens it reads only through its `@source` line there.
+- Lab CSS bypasses Tailwind: plain CSS shipped through `?inline`, unlayered so it outranks the prose around it, with raw media queries since `@variant` is unavailable. A Lab's root carries `not-prose`.
 - Icons are `<symbol id="icon:…">`s in `main-sprites.astro`, its header naming each Iconify source, drawn as `<svg aria-hidden="true" height width><use href="#icon:…"></use></svg>`; a new one joins the Inventory's Icons Specimen.
-- `main.css` scans `components/`, `layouts/` and `pages/` only. A directory left off that list gets no utilities and cannot reach the production stylesheet.
-- Every `hover:` on a focusable element has its `focus-visible:` twin where relevant. A stylesheet `:hover` sits under `@media (hover: hover)`; its `:focus-visible` partner stays outside it.
 
 ## Content
 

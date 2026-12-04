@@ -1,5 +1,6 @@
-/* A component rule beats prose whatever the import order */
-@layer theme, base, prose, components, utilities;
+/* A component rule beats prose whatever the import order
+   xyflow is React Flow's layer, registered lazily by the glitch-graph lab; unnamed, it would land above utilities */
+@layer theme, base, prose, xyflow, components, utilities;
 
 @import 'tailwindcss' source(none);
 
@@ -7,6 +8,8 @@
 @source '../components/**/*.astro';
 @source '../layouts/**/*.astro';
 @source '../pages/**/*.astro';
+@source './pagefind-component.css';
+@source '../../packages/lab/**/*.css';
 
 /* Safelist utilities applied to HTML we don't author directly */
 @source inline('sr-only');
@@ -24,5 +27,6 @@
 @import './main/components/not-found.css' layer(components);
 @import './main/components/pagination.css' layer(components);
 @import './main/components/prose.css' layer(prose);
+@import '@xsynaptic/astro-pagefind/search-toggle.css' layer(components.search-toggle);
 @import './main/components/search.css' layer(components);
 @import './main/components/shell.css' layer(components);

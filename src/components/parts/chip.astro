@@ -1,11 +1,15 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 
-type EdgeColor = 'accent' | 'highlight' | 'primary';
+const edgeClasses = {
+	accent: 'chip-edge-accent',
+	highlight: 'chip-edge-highlight',
+	primary: 'chip-edge-primary',
+} as const;
 
 interface Props extends HTMLAttributes<'a'> {
 	count?: number | undefined;
-	edgeColor?: EdgeColor | undefined;
+	edgeColor?: keyof typeof edgeClasses | undefined;
 }
 
 const { class: className, count, edgeColor = 'primary', ...props } = Astro.props;
@@ -14,7 +18,7 @@ const { class: className, count, edgeColor = 'primary', ...props } = Astro.props
 <a
 	class:list={[
 		'chip',
-		`chip-edge-${edgeColor}`,
+		edgeClasses[edgeColor],
 		'inline-flex items-center rounded-sm border bg-white px-2 py-0.5 font-mono text-xs whitespace-nowrap select-none',
 		className,
 	]}

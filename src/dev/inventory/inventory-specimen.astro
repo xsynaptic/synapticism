@@ -16,7 +16,7 @@ const { bleed = false, name, note, source } = Astro.props;
 			{source ? <span class="text-xs font-normal text-primary-500">{source}</span> : undefined}
 		</h3>
 		{note ? (
-			<div class="prose-x prose-compact mt-1">
+			<div class="prose-base prose-compact mt-1">
 				<p set:html={note} />
 			</div>
 		) : undefined}

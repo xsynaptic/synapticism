@@ -1,5 +1,18 @@
 .pagination-control {
 	appearance: none;
+	border-color: var(--color-primary-300);
+	transition: border-color var(--default-transition-duration)
+		var(--default-transition-timing-function);
+
+	&:focus-visible {
+		border-color: var(--color-primary-400);
+	}
+}
+
+@media (hover: hover) {
+	.pagination-control:hover {
+		border-color: var(--color-primary-400);
+	}
 }
 
 .pagination-arrow {
@@ -83,7 +96,7 @@
 		border-radius: var(--radius-sm);
 		box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
 
-		@media (width >= 48rem) {
+		@variant md {
 			max-height: 300px;
 		}
 	}
@@ -112,7 +125,7 @@
 	}
 
 	.pagination-control option:checked {
-		font-weight: 600;
+		font-weight: var(--font-weight-semibold);
 		color: var(--color-accent-700);
 	}
 }

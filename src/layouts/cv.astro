@@ -86,7 +86,7 @@ const printFilename = `${basics.name.toLowerCase().replaceAll(' ', '-')}-cv`;
 			<header class="flex break-inside-avoid flex-col gap-1 pt-1 pb-3">
 				<h1 class="text-2xl font-semibold sm:text-4xl">{basics.name}</h1>
 				<p class="text-base text-primary-500 sm:text-lg">{basics.label}</p>
-				<div class="flex flex-col gap-0.5 pt-1 text-sm [--anchor-ink:var(--color-primary-600)] [--anchor-ink-hover:var(--color-primary-400)]">
+				<div class="flex flex-col gap-0.5 pt-1 anchor-ink-soft text-sm">
 					<CvContactRow>
 						<DividedItem as="span" class="text-primary-700">
 							{basics.location.city}, {basics.location.region}

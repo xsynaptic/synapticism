@@ -16,12 +16,12 @@ export function placeWithoutAnchor(popover: HTMLElement, cell: HTMLElement) {
 
 	popover.style.left = `${String(rect.left + rect.width / 2)}px`;
 	popover.style.top = `${String(rect.top)}px`;
-	popover.classList.add('ep-unanchored');
+	popover.dataset.unanchored = '';
 }
 
 export function hidePlaced(popover: HTMLElement) {
 	if (!popover.matches(':popover-open')) return;
 
 	popover.hidePopover();
-	popover.classList.remove('ep-unanchored');
+	delete popover.dataset.unanchored;
 }

@@ -1,3 +1,4 @@
+/* Hooks: path-suggestions, suggestions-; not-found-suggestions.astro */
 path-suggestions:not([data-state='list']) .suggestions-heading {
 	display: none;
 }

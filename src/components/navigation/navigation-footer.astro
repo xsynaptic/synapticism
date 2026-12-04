@@ -18,7 +18,7 @@ const { pathname } = Astro.url;
 		{navigationFooterItems.map((item) => (
 			<li class="text-xs font-medium sm:text-sm">
 				<Anchor
-					class:list={[isActiveNavigationItem(item, pathname) ? 'font-semibold' : undefined]}
+					aria-current={isActiveNavigationItem(item, pathname) ? 'page' : undefined}
 					href={item.url}
 					underline="hover"
 					{...(item.rel ? { rel: item.rel } : undefined)}

@@ -1,11 +1,11 @@
 .anchor,
-:where(.anchor-scope a:is(:not([class]), [data-footnote-backref])) {
-	color: var(--anchor-ink, var(--anchor-accent-ink, var(--color-primary-800)));
-	text-decoration-line: underline;
-	text-decoration-thickness: var(--anchor-thickness, max(1px, 0.08em));
-	text-decoration-color: color-mix(in srgb, currentcolor 40%, transparent);
+:where(.anchor-region a:is(:not([class]), [data-footnote-backref]):not(.not-prose, .not-prose *)) {
+	color: var(--anchor-ink, var(--color-primary-800));
+	text-decoration-line: var(--anchor-line, underline);
+	text-decoration-thickness: max(1px, 0.08em);
+	text-decoration-color: var(--anchor-underline, color-mix(in srgb, currentcolor 40%, transparent));
 	text-decoration-skip-ink: auto;
-	text-underline-offset: var(--anchor-offset, 0.09em);
+	text-underline-offset: 0.09em;
 	cursor: pointer;
 	transition:
 		color var(--default-transition-duration) var(--default-transition-timing-function),
@@ -13,35 +13,43 @@
 }
 
 .anchor:focus-visible,
-:where(.anchor-scope a:is(:not([class]), [data-footnote-backref])):focus-visible {
-	color: var(--anchor-ink-hover, var(--anchor-accent-ink-hover, var(--color-primary-600)));
+:where(
+	.anchor-region a:is(:not([class]), [data-footnote-backref]):not(.not-prose, .not-prose *)
+):focus-visible {
+	color: var(--anchor-ink-hover, var(--color-primary-600));
 	text-decoration-color: currentcolor;
 }
 
 @media (hover: hover) {
 	.anchor:hover,
-	:where(.anchor-scope a:is(:not([class]), [data-footnote-backref])):hover {
-		color: var(--anchor-ink-hover, var(--anchor-accent-ink-hover, var(--color-primary-600)));
+	:where(
+		.anchor-region a:is(:not([class]), [data-footnote-backref]):not(.not-prose, .not-prose *)
+	):hover {
+		color: var(--anchor-ink-hover, var(--color-primary-600));
 		text-decoration-color: currentcolor;
 	}
 }
 
 /* Footnote markers read as bracketed numbers, not underlined links */
-.anchor-scope :is([data-footnote-ref], [data-footnote-backref]) {
+.anchor-region :is([data-footnote-ref], [data-footnote-backref]) {
 	text-decoration-line: none;
+}
+
+.anchor[aria-current='page'] {
+	font-weight: var(--font-weight-semibold);
 }
 
 .anchor-accent {
-	--anchor-accent-ink: var(--color-accent-600);
-	--anchor-accent-ink-hover: var(--color-highlight-500);
+	--anchor-ink: var(--color-accent-600);
+	--anchor-ink-hover: var(--color-highlight-500);
 }
 
 .anchor-underline-hover {
-	text-decoration-color: transparent;
+	--anchor-underline: transparent;
 }
 
 .anchor-underline-none {
-	text-decoration-line: none;
+	--anchor-line: none;
 }
 
 .anchor-split {
@@ -52,11 +60,7 @@
 }
 
 .anchor-label {
-	text-decoration-line: underline;
+	text-decoration-line: var(--anchor-line, underline);
 	text-decoration-thickness: inherit;
 	text-decoration-color: inherit;
-}
-
-.anchor-underline-none .anchor-label {
-	text-decoration-line: none;
 }

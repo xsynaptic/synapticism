@@ -1,5 +1,4 @@
-@import '@xsynaptic/astro-pagefind/search-toggle.css';
-
+/* Hooks: search-toggle; search-toggle.astro */
 search-toggle {
 	opacity: 0.6;
 	transition: opacity var(--default-transition-duration) var(--default-transition-timing-function);

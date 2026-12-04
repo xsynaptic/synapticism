@@ -1,9 +1,10 @@
+/* Hooks: divided-; divided-item.astro */
 .divided-item {
 	--divider-glyph: var(--content-slash);
 
 	display: inline;
 
-	@media (width >= 40rem) {
+	@variant sm {
 		display: inline-flex;
 		gap: calc(var(--spacing) * 1);
 	}
@@ -15,7 +16,7 @@
 }
 
 /* Glyphs need spacing below sm breakpoint due to jsx whitespace handling */
-@media (width < 40rem) {
+@variant max-sm {
 	.divided-item::after {
 		margin-inline: calc(var(--spacing) * 1);
 	}

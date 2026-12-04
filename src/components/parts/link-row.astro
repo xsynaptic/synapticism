@@ -19,12 +19,7 @@ const { items } = Astro.props;
 <ListRow>
 	{items.map((item) => (
 		<DividedItem as="li" class="divided-thin font-mono text-sm">
-			<Anchor
-				accent={true}
-				aria-current={item.isCurrent ? 'page' : undefined}
-				class:list={{ 'font-semibold': item.isCurrent }}
-				href={item.url}
-			>
+			<Anchor accent={true} aria-current={item.isCurrent ? 'page' : undefined} href={item.url}>
 				{item.title}
 			</Anchor>
 		</DividedItem>

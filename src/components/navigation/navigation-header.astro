@@ -31,10 +31,7 @@ const { pathname } = Astro.url;
 				<li class="flex">
 					<a
 						aria-current={isActive ? 'page' : undefined}
-						class:list={[
-							'navigation-header-link flex items-end pb-site-nav-baseline text-sm sm:text-base',
-							isActive ? 'font-semibold' : 'font-medium',
-						]}
+						class="navigation-header-link flex items-end pb-site-nav-baseline text-sm sm:text-base"
 						href={item.url}
 					>
 						<span class="trim-text">{item.title}</span>

@@ -19,10 +19,10 @@ export function queryDetailParts(root: Element): DetailParts | undefined {
 }
 
 export function renderDetail(parts: DetailParts, cell: HTMLButtonElement) {
-	const isUnsupported = cell.classList.contains('ep-unsupported');
+	const isUnsupported = Object.hasOwn(cell.dataset, 'unsupported');
 
 	parts.glyph.textContent = cell.textContent;
-	parts.glyph.classList.toggle('ep-unsupported', isUnsupported);
+	parts.glyph.toggleAttribute('data-unsupported', isUnsupported);
 	parts.name.textContent = cell.getAttribute('aria-label') ?? '';
 	parts.hint.hidden = isUnsupported || cell.dataset.skins === undefined;
 	parts.note.hidden = !isUnsupported;

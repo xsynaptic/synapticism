@@ -4,11 +4,6 @@
 	scroll-behavior: smooth;
 	scroll-snap-type: x mandatory;
 	scrollbar-width: none;
-	-ms-overflow-style: none;
-}
-
-.carousel-container::-webkit-scrollbar {
-	display: none;
 }
 
 .carousel-item {

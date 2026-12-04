@@ -26,7 +26,7 @@
 	transition: color var(--default-transition-duration) var(--default-transition-timing-function);
 }
 
-/* fallow-ignore-next-line css-duplicate-block */
+/* fallow-ignore-next-line css-duplicate-block -- its :hover twin must sit under (hover: hover) */
 .chip:focus-visible {
 	--chip-depth: 2px;
 	--chip-border: var(--chip-edge-strong);

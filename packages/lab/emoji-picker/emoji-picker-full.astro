@@ -51,7 +51,7 @@ const probes = JSON.stringify(supportProbes(catalog));
 ---
 
 <Fragment set:html={`<style>${stylesheet}</style>`} />
-<emoji-picker class={className} data-pagefind-ignore="all" data-probes={probes}>
+<emoji-picker class:list={['not-prose', className]} data-pagefind-ignore="all" data-probes={probes}>
 	<div class="ep-top">
 		<div class="ep-toolbar">
 			<div class="ep-search">
@@ -257,7 +257,7 @@ const probes = JSON.stringify(supportProbes(catalog));
 		);
 
 		paintTone(cell, tone);
-		cell.classList.toggle('ep-unsupported', version > supportedVersion);
+		cell.toggleAttribute('data-unsupported', version > supportedVersion);
 	}
 
 	function paintCells(picker, { supportedVersion = Infinity, tone = 0, tones = {} }) {

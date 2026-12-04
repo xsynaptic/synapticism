@@ -24,8 +24,8 @@ function fillTones(popover: HTMLElement, anchor: HTMLButtonElement) {
 
 	for (const [tone, button] of buttons.entries()) {
 		button.textContent = glyphs[tone] ?? '';
-		button.classList.toggle(
-			'ep-unsupported',
+		button.toggleAttribute(
+			'data-unsupported',
 			isUnsupported((tone > 0 ? anchor.dataset.skinVersion : undefined) ?? anchor.dataset.version),
 		);
 	}

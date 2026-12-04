@@ -38,13 +38,15 @@ function markCurrent(root: Element, scroller: Element, links: Array<HTMLAnchorEl
 
 // By the second frame `content-visibility: auto` sees them on screen
 function holdRendered(section: Element) {
-	const sections = [section, section.nextElementSibling].filter((element) => element !== null);
+	const sections = [section, section.nextElementSibling].filter(
+		(element) => element instanceof HTMLElement,
+	);
 
-	for (const held of sections) held.classList.add('ep-jump-target');
+	for (const held of sections) held.dataset.jumpTarget = '';
 
 	requestAnimationFrame(() => {
 		requestAnimationFrame(() => {
-			for (const held of sections) held.classList.remove('ep-jump-target');
+			for (const held of sections) delete held.dataset.jumpTarget;
 		});
 	});
 }

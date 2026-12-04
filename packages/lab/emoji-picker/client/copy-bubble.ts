@@ -37,7 +37,8 @@ export class CopyBubble {
 
 		clearTimeout(this.#timer);
 		hidePlaced(popover);
-		popover.classList.remove('ep-bubble-pinned', 'ep-bubble-fading');
+		delete popover.dataset.pinned;
+		delete popover.dataset.fading;
 		popover.style.removeProperty('left');
 		popover.style.removeProperty('top');
 	}
@@ -56,7 +57,7 @@ export class CopyBubble {
 
 		popover.style.left = `${String(rect.left)}px`;
 		popover.style.top = `${String(rect.top)}px`;
-		popover.classList.add('ep-bubble-pinned');
+		popover.dataset.pinned = '';
 		this.#timer = setTimeout(() => {
 			this.hide();
 		}, bubbleDuration);
@@ -65,10 +66,10 @@ export class CopyBubble {
 	#fade() {
 		const popover = this.#popover;
 
-		if (!popover.matches(':popover-open') || popover.classList.contains('ep-bubble-fading')) return;
+		if (!popover.matches(':popover-open') || Object.hasOwn(popover.dataset, 'fading')) return;
 
 		clearTimeout(this.#timer);
-		popover.classList.add('ep-bubble-fading');
+		popover.dataset.fading = '';
 		this.#timer = setTimeout(() => {
 			this.hide();
 		}, fadeDuration);

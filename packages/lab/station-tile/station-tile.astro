@@ -16,6 +16,4 @@ const style = {
 };
 ---
 
-{isFeed ? undefined : (
-	<div aria-hidden="true" class:list={['station-tile', className]} style={style} />
-)}
+{isFeed ? undefined : <div aria-hidden="true" class={className} style={style} />}

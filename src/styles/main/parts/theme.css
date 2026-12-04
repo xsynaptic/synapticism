@@ -1,7 +1,10 @@
-/* fallow-ignore-file css-token-drift */
+/* fallow-ignore-file css-token-drift -- the raw values here are the tokens */
 @theme static {
 	/* Spacing */
 	--spacing-content: 54rem;
+
+	/* Reading line-length for long-form prose; media breaks out wider */
+	--spacing-measure: 50rem;
 	--spacing-sidebar: 24rem;
 	--spacing-site-title: 3.25rem;
 	--spacing-site-nav: 2.5rem;
@@ -25,7 +28,7 @@
 	--list-style-type-bullet: '• ';
 	--leading-title: 1.08;
 
-	/* Blue-grey primitive */
+	/* Blue-grey primitive; hex copies in main-site.astro (theme-color) and the OG image element */
 	--color-pale-sky-50: #f9fafb;
 	--color-pale-sky-100: #f3f4f6;
 	--color-pale-sky-200: #e2e5e9;

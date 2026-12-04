@@ -7,7 +7,7 @@ export function floatGlyph(cell: HTMLElement) {
 	const rise = isReduced ? '0' : '-28px';
 
 	floats.get(cell)?.cancel();
-	cell.dataset.float = cell.classList.contains('ep-unsupported') ? '?' : cell.textContent;
+	cell.dataset.float = Object.hasOwn(cell.dataset, 'unsupported') ? '?' : cell.textContent;
 
 	const animation = cell.animate(
 		[

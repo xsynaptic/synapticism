@@ -17,7 +17,7 @@ const id = getSectionId(title);
 			{title}
 			<span aria-hidden="true" class="h-0.5 flex-1 bg-primary-300"></span>
 		</h2>
-		{note ? <p class="mt-1 max-w-(--prose-measure) text-sm text-primary-600">{note}</p> : undefined}
+		{note ? <p class="mt-1 max-w-measure text-sm text-primary-600">{note}</p> : undefined}
 	</div>
 	<slot />
 </section>

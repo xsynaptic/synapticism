@@ -1,5 +1,6 @@
 .navigation-header-link {
 	position: relative;
+	font-weight: var(--font-weight-medium);
 	color: var(--color-accent-50);
 	transition: color var(--default-transition-duration) var(--default-transition-timing-function);
 }
@@ -47,6 +48,7 @@
 }
 
 .navigation-header-link[aria-current='page'] {
+	font-weight: var(--font-weight-semibold);
 	color: var(--color-white);
 }
 

@@ -29,7 +29,7 @@ export function versionShown(cell: HTMLButtonElement) {
 
 export function markUnsupported(cells: Map<string, HTMLButtonElement>) {
 	for (const cell of cells.values()) {
-		cell.classList.toggle('ep-unsupported', isUnsupported(versionShown(cell)));
+		cell.toggleAttribute('data-unsupported', isUnsupported(versionShown(cell)));
 	}
 }
 

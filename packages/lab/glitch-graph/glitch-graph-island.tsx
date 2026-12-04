@@ -30,7 +30,9 @@ export default function GlitchGraphIsland({ className }: GlitchGraphIslandProps)
 
 	return (
 		<div
-			className={className === undefined ? 'glitch-graph' : `glitch-graph ${className}`}
+			className={
+				className === undefined ? 'glitch-graph not-prose' : `glitch-graph not-prose ${className}`
+			}
 			style={frameStyle}
 		>
 			{isClient ? (

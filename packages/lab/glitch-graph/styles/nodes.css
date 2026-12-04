@@ -123,14 +123,14 @@
 	position: absolute;
 	top: 50%;
 	right: 0.35rem;
-	transform: translateY(-50%);
+	translate: 0 -50%;
 }
 
 .gg-pill .gg-inspect-button {
 	position: absolute;
 	top: 50%;
 	left: 0.35rem;
-	transform: translateY(-50%);
+	translate: 0 -50%;
 }
 
 .gg-node-title {

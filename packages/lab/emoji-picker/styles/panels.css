@@ -23,7 +23,7 @@ emoji-picker:has(.ep-tone-button[aria-expanded='true']) .ep-tones {
 	position-area: block-end span-inline-start;
 }
 
-.ep-unanchored {
+:where(emoji-picker) [data-unanchored] {
 	inset: auto;
 	translate: -50% -100%;
 }
@@ -99,7 +99,7 @@ emoji-picker:has(.ep-tone-button[aria-expanded='true']) .ep-tones {
 	box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
 }
 
-.ep-bubble.ep-bubble-pinned {
+.ep-bubble[data-pinned] {
 	inset: auto;
 	margin: 0;
 	position-area: none;
@@ -107,7 +107,7 @@ emoji-picker:has(.ep-tone-button[aria-expanded='true']) .ep-tones {
 	translate: none;
 }
 
-.ep-bubble.ep-bubble-fading {
+.ep-bubble[data-fading] {
 	opacity: 0;
 	transition: opacity 150ms ease-out;
 }
