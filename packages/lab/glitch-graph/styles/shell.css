@@ -1,23 +1,23 @@
 .glitch-graph {
-	--gg-surface: var(--color-primary-50, #fafafa);
-	--gg-panel: #fff;
-	--gg-on-accent: #fff;
-	--gg-ink: var(--color-primary-700, #3f3f46);
-	--gg-ink-soft: var(--color-primary-600, #52525b);
-	--gg-ink-muted: var(--color-primary-500, #71717a);
-	--gg-hairline: var(--color-primary-200, #e4e4e7);
-	--gg-edge: var(--color-primary-400, #a1a1aa);
-	--gg-accent: var(--color-accent-600, #2b7e8f);
-	--gg-accent-soft: var(--color-accent-50, #f0fafb);
-	--gg-error: var(--color-highlight-700, #98421d);
-	--gg-mono: var(--font-mono, var(--font-red-hat-mono, ui-monospace, monospace));
+	--gg-surface: var(--color-primary-50);
+	--gg-panel: var(--color-white);
+	--gg-on-accent: var(--color-white);
+	--gg-ink: var(--color-primary-700);
+	--gg-ink-soft: var(--color-primary-600);
+	--gg-ink-muted: var(--color-primary-500);
+	--gg-hairline: var(--color-primary-200);
+	--gg-edge: var(--color-primary-400);
+	--gg-accent: var(--color-accent-600);
+	--gg-accent-soft: var(--color-accent-50);
+	--gg-error: var(--color-highlight-700);
+	--gg-mono: var(--font-mono);
 	--gg-node-width: 14rem;
 	--gg-pill-width: 8rem;
 	--gg-merge-width: 12.5rem;
-	--gg-matte: var(--color-primary-100, #f4f4f5);
-	--gg-routing: var(--color-highlight-700, #98421d);
+	--gg-matte: var(--color-primary-100);
+	--gg-routing: var(--color-highlight-700);
 	--gg-radius: 0.25rem;
-	--gg-overlay-z: calc(var(--z-index-top-button, 45) + 1);
+	--gg-overlay-z: calc(var(--z-index-top-button) + 1);
 
 	font-family: var(--gg-mono);
 	font-size: 0.8rem;
@@ -78,7 +78,6 @@
 	border-radius: var(--gg-radius);
 }
 
-/* Also worn by the download link, which the site's prose rules would otherwise underline */
 .gg-button {
 	display: inline-flex;
 	gap: 0.4rem;

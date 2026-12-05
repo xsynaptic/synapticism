@@ -31,7 +31,7 @@ export default function GlitchGraphApp() {
 		};
 	}, []);
 
-	useFullscreenShell(isFullscreen);
+	useFullscreenEscape(isFullscreen);
 
 	return (
 		<PortalContainerContext value={portalRef}>
@@ -77,19 +77,13 @@ function handleHistoryKey(event: KeyboardEvent) {
 	undo();
 }
 
-// The overlay covers the page, so the page behind it must not scroll under it
-function useFullscreenShell(isFullscreen: boolean) {
+function useFullscreenEscape(isFullscreen: boolean) {
 	useEffect(() => {
 		if (!isFullscreen) return;
 
-		const { documentElement } = document;
-		const restoreOverflow = documentElement.style.overflow;
-
-		documentElement.style.overflow = 'hidden';
 		globalThis.addEventListener('keydown', handleFullscreenKey);
 
 		return () => {
-			documentElement.style.overflow = restoreOverflow;
 			globalThis.removeEventListener('keydown', handleFullscreenKey);
 		};
 	}, [isFullscreen]);

@@ -86,7 +86,7 @@
 
 	.pagination-control::picker(select) {
 		min-inline-size: anchor-size(width);
-		max-height: 240px;
+		max-height: calc(var(--spacing) * 60);
 		overflow-y: auto;
 		overscroll-behavior: none;
 		scrollbar-color: color-mix(in srgb, var(--color-primary-400) 40%, transparent) transparent;
@@ -97,14 +97,14 @@
 		box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
 
 		@variant md {
-			max-height: 300px;
+			max-height: calc(var(--spacing) * 75);
 		}
 	}
 
 	.pagination-control option {
 		display: flex;
 		align-items: center;
-		height: 30px;
+		height: calc(var(--spacing) * 7.5);
 		padding-block: 0;
 		padding-inline: calc(var(--spacing) * 2);
 		font-variant-numeric: tabular-nums;

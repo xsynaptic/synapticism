@@ -1,6 +1,6 @@
 /* A component rule beats prose whatever the import order
    xyflow is React Flow's layer, registered lazily by the glitch-graph lab; unnamed, it would land above utilities */
-@layer theme, base, prose, xyflow, components, utilities;
+@layer theme, base, prose, expressive-code, xyflow, components, utilities;
 
 @import 'tailwindcss' source(none);
 

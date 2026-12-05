@@ -1,5 +1,5 @@
 /* Typography only; ProseBody picks the frame, content-column or .prose-bleed below */
-.prose-base {
+.prose-root {
 	--anchor-ink: var(--color-accent-600);
 	--anchor-ink-hover: var(--color-highlight-500);
 
@@ -8,27 +8,27 @@
 	color: var(--color-primary-700);
 }
 
-/* Absolute, not em: this lands on the same element as .prose-base, where an em would resolve against the parent
-   Must follow .prose-base: same specificity, so source order decides */
+/* Absolute, not em: this lands on the same element as .prose-root, where an em would resolve against the parent
+   Must follow .prose-root: same specificity, so source order decides */
 .prose-compact {
 	font-size: var(--text-sm);
 }
 
 @variant md {
-	.prose-base:not(.prose-compact) {
+	.prose-root:not(.prose-compact) {
 		font-size: var(--text-xl);
 	}
 }
 
-.prose-base > * {
+.prose-root > * {
 	max-width: var(--spacing-measure);
 }
 
-.prose-base > .expressive-code,
-.prose-base > figure,
-.prose-base > .content-image,
-.prose-base > pre,
-.prose-base > table {
+.prose-root > .expressive-code,
+.prose-root > figure,
+.prose-root > .content-image,
+.prose-root > pre,
+.prose-root > table {
 	max-width: none;
 }
 
@@ -51,83 +51,83 @@
 	grid-column: content;
 }
 
-.prose-base > * + * {
+.prose-root > * + * {
 	margin-top: 1.2em;
 }
 
-.prose-base > * + :is(h1, h2, h3, h4) {
+.prose-root > * + :is(h1, h2, h3, h4) {
 	margin-top: 2em;
 }
 
-.prose-base > :is(h1, h2, h3, h4) + * {
+.prose-root > :is(h1, h2, h3, h4) + * {
 	margin-top: 0.5em;
 }
 
-.prose-base :is(h1, h2, h3, h4):where(:not(.not-prose, .not-prose *)) {
+.prose-root :is(h1, h2, h3, h4):where(:not(.not-prose, .not-prose *)) {
 	font-family: var(--font-display);
 	font-weight: var(--font-weight-semibold);
 	color: var(--color-primary-900);
 	text-wrap: balance;
 }
 
-.prose-base h1:where(:not(.not-prose, .not-prose *)) {
+.prose-root h1:where(:not(.not-prose, .not-prose *)) {
 	font-size: 1.875em;
 	line-height: var(--leading-tight);
 	letter-spacing: -0.015em;
 }
 
-.prose-base h2:where(:not(.not-prose, .not-prose *)) {
+.prose-root h2:where(:not(.not-prose, .not-prose *)) {
 	font-size: 1.5em;
 	line-height: var(--leading-tight);
 	letter-spacing: -0.01em;
 }
 
-.prose-base h3:where(:not(.not-prose, .not-prose *)) {
+.prose-root h3:where(:not(.not-prose, .not-prose *)) {
 	font-size: 1.25em;
 	line-height: var(--leading-snug);
 }
 
-.prose-base h4:where(:not(.not-prose, .not-prose *)) {
+.prose-root h4:where(:not(.not-prose, .not-prose *)) {
 	font-size: 1.125em;
 	line-height: var(--leading-snug);
 }
 
-.prose-base strong:where(:not(.not-prose, .not-prose *)) {
+.prose-root strong:where(:not(.not-prose, .not-prose *)) {
 	font-weight: var(--font-weight-semibold);
 	color: var(--color-primary-800);
 }
 
-.prose-base :any-link :is(strong, code):where(:not(.not-prose, .not-prose *)) {
+.prose-root :any-link :is(strong, code):where(:not(.not-prose, .not-prose *)) {
 	color: inherit;
 }
 
-.prose-base em:where(:not(.not-prose, .not-prose *)) {
+.prose-root em:where(:not(.not-prose, .not-prose *)) {
 	font-style: italic;
 }
 
-.prose-base :is(ul, ol):where(:not(.not-prose, .not-prose *)) {
+.prose-root :is(ul, ol):where(:not(.not-prose, .not-prose *)) {
 	padding-inline-start: 1.5rem;
 }
 
-.prose-base ul:where(:not(.not-prose, .not-prose *)) {
+.prose-root ul:where(:not(.not-prose, .not-prose *)) {
 	list-style: disc;
 }
 
-.prose-base ol:where(:not(.not-prose, .not-prose *)) {
+.prose-root ol:where(:not(.not-prose, .not-prose *)) {
 	list-style: decimal;
 }
 
-.prose-base li:where(:not(.not-prose, .not-prose *))::marker {
+.prose-root li:where(:not(.not-prose, .not-prose *))::marker {
 	font-size: var(--text-sm);
 	color: var(--color-primary-400);
 }
 
-.prose-base li + li:where(:not(.not-prose, .not-prose *)),
-.prose-base li > :is(ul, ol):where(:not(.not-prose, .not-prose *)) {
+.prose-root li + li:where(:not(.not-prose, .not-prose *)),
+.prose-root li > :is(ul, ol):where(:not(.not-prose, .not-prose *)) {
 	margin-top: 0.4em;
 }
 
-.prose-base blockquote:where(:not(.not-prose, .not-prose *)) {
+.prose-root blockquote:where(:not(.not-prose, .not-prose *)) {
 	position: relative;
 	padding-inline-start: 1.25rem;
 	font-family: var(--font-display);
@@ -136,7 +136,7 @@
 	color: var(--color-primary-500);
 }
 
-.prose-base blockquote:where(:not(.not-prose, .not-prose *))::before {
+.prose-root blockquote:where(:not(.not-prose, .not-prose *))::before {
 	position: absolute;
 	inset-inline-start: -0.15rem;
 	font-size: 3em;
@@ -146,11 +146,11 @@
 	content: '\201C';
 }
 
-.prose-base blockquote p + p:where(:not(.not-prose, .not-prose *)) {
+.prose-root blockquote p + p:where(:not(.not-prose, .not-prose *)) {
 	margin-top: 0.8em;
 }
 
-.prose-base :not(pre) > code:where(:not(.not-prose, .not-prose *)) {
+.prose-root :not(pre) > code:where(:not(.not-prose, .not-prose *)) {
 	padding: 0.15em 0.35em;
 	font-family: var(--font-mono);
 	font-size: 0.875em;
@@ -159,45 +159,45 @@
 	border-radius: var(--radius-sm);
 }
 
-.prose-base > table {
+.prose-root > table {
 	display: block;
 	overflow-x: auto;
 }
 
-.prose-base table:where(:not(.not-prose, .not-prose *)) {
+.prose-root table:where(:not(.not-prose, .not-prose *)) {
 	font-size: var(--text-sm);
 	line-height: var(--text-sm--line-height);
 	border-collapse: collapse;
 }
 
-.prose-base :is(th, td):where(:not(.not-prose, .not-prose *)) {
+.prose-root :is(th, td):where(:not(.not-prose, .not-prose *)) {
 	padding: 0.5em 0.75em;
 	vertical-align: top;
 	text-align: start;
 	border-bottom: 1px solid var(--color-primary-200);
 }
 
-.prose-base th:where(:not(.not-prose, .not-prose *)) {
+.prose-root th:where(:not(.not-prose, .not-prose *)) {
 	font-weight: var(--font-weight-semibold);
 	color: var(--color-primary-900);
 }
 
-.prose-base thead th:where(:not(.not-prose, .not-prose *)) {
+.prose-root thead th:where(:not(.not-prose, .not-prose *)) {
 	border-bottom: 2px solid var(--color-primary-300);
 }
 
-.prose-base hr:where(:not(.not-prose, .not-prose *)) {
+.prose-root hr:where(:not(.not-prose, .not-prose *)) {
 	height: 1px;
 	margin-block: 2.5em;
 	background-color: var(--color-primary-200);
 	border: none;
 }
 
-.prose-base img:where(:not(.not-prose, .not-prose *)) {
+.prose-root img:where(:not(.not-prose, .not-prose *)) {
 	border-radius: var(--radius-xs);
 }
 
-.prose-base figcaption:where(:not(.not-prose, .not-prose *)) {
+.prose-root figcaption:where(:not(.not-prose, .not-prose *)) {
 	margin-top: 0.6em;
 	font-family: var(--font-mono);
 	font-size: var(--text-xs);
@@ -206,40 +206,40 @@
 }
 
 /* Full measure on phones, where a float would squeeze the text into a sliver */
-.prose-base > .content-image[data-align] {
+.prose-root > .content-image[data-align] {
 	max-width: var(--spacing-measure);
 }
 
 /* Zero top margin lines the float up with the first line of the text beside it */
 @variant sm {
 	/* Centered in .prose-bleed: grid items cannot float */
-	.prose-base > .content-image[data-align] {
+	.prose-root > .content-image[data-align] {
 		width: 18rem;
 		margin-inline: auto;
 	}
 
-	.prose-base:not(.prose-bleed) > .content-image[data-align] {
+	.prose-root:not(.prose-bleed) > .content-image[data-align] {
 		margin-top: 0;
 		margin-bottom: 1em;
 	}
 
-	.prose-base:not(.prose-bleed) > .content-image[data-align='left'] {
+	.prose-root:not(.prose-bleed) > .content-image[data-align='left'] {
 		float: left;
 		margin-inline: 0 1.5em;
 	}
 
-	.prose-base:not(.prose-bleed) > .content-image[data-align='right'] {
+	.prose-root:not(.prose-bleed) > .content-image[data-align='right'] {
 		float: right;
 		margin-inline: 1.5em 0;
 	}
 }
 
 /* Unlike media figures, quotations stay at the reading measure */
-.prose-base > figure.quotation {
+.prose-root > figure.quotation {
 	max-width: var(--spacing-measure);
 }
 
-.prose-base .quotation figcaption {
+.prose-root .quotation figcaption {
 	padding-inline-start: 1.5rem;
 	font-family: inherit;
 	font-size: var(--text-sm);
@@ -247,43 +247,43 @@
 	text-align: start;
 }
 
-.prose-base > .footnotes {
+.prose-root > .footnotes {
 	margin-top: 3em;
 	font-size: var(--text-sm);
 	line-height: var(--leading-relaxed);
 	color: var(--color-primary-600);
 }
 
-.prose-base > .footnotes ol {
+.prose-root > .footnotes ol {
 	max-width: var(--spacing-measure);
 }
 
-.prose-base > .footnotes ol li::marker {
+.prose-root > .footnotes ol li::marker {
 	font-size: var(--text-xs);
 	font-style: italic;
 }
 
-.prose-base .footnotes li p {
+.prose-root .footnotes li p {
 	margin: 0;
 }
 
-.prose-base [data-footnote-ref]::before,
-.prose-base [data-footnote-ref]::after {
+.prose-root [data-footnote-ref]::before,
+.prose-root [data-footnote-ref]::after {
 	font-weight: var(--font-weight-light);
 	color: var(--color-accent-300);
 }
 
-.prose-base [data-footnote-ref]::before {
+.prose-root [data-footnote-ref]::before {
 	margin-inline-start: 1px;
 	content: '[';
 }
 
-.prose-base [data-footnote-ref]::after {
+.prose-root [data-footnote-ref]::after {
 	content: ']';
 }
 
-.prose-base [data-footnote-ref],
-.prose-base [data-footnote-backref] {
+.prose-root [data-footnote-ref],
+.prose-root [data-footnote-backref] {
 	font-weight: var(--font-weight-medium);
 	user-select: none;
 }

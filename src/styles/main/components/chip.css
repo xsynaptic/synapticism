@@ -1,7 +1,7 @@
 /* Text colour lives here because a utility would outrank the hover rules */
 .chip {
 	--chip-depth: 3px;
-	--chip-border: var(--chip-edge);
+	--chip-border: var(--color-primary-300);
 	--chip-count-ink: var(--color-accent-600);
 
 	/* A transition runs at the duration of the state it enters, so this one times the release */
@@ -29,21 +29,21 @@
 /* fallow-ignore-next-line css-duplicate-block -- its :hover twin must sit under (hover: hover) */
 .chip:focus-visible {
 	--chip-depth: 2px;
-	--chip-border: var(--chip-edge-strong);
+	--chip-border: var(--color-primary-400);
 	--chip-count-ink: var(--color-accent-500);
 	--chip-press-duration: 260ms;
 
-	color: var(--chip-ink);
+	color: var(--color-primary-900);
 }
 
 @media (hover: hover) {
 	.chip:hover {
 		--chip-depth: 2px;
-		--chip-border: var(--chip-edge-strong);
+		--chip-border: var(--color-primary-400);
 		--chip-count-ink: var(--color-accent-500);
 		--chip-press-duration: 260ms;
 
-		color: var(--chip-ink);
+		color: var(--color-primary-900);
 	}
 }
 
@@ -56,27 +56,6 @@
 
 .chip-count {
 	color: var(--chip-count-ink);
-	border-color: var(--chip-edge-soft);
+	border-color: var(--color-primary-200);
 	transition: color var(--default-transition-duration) var(--default-transition-timing-function);
-}
-
-.chip-edge-primary {
-	--chip-edge: var(--color-primary-300);
-	--chip-edge-soft: var(--color-primary-200);
-	--chip-edge-strong: var(--color-primary-400);
-	--chip-ink: var(--color-primary-900);
-}
-
-.chip-edge-accent {
-	--chip-edge: var(--color-accent-300);
-	--chip-edge-soft: var(--color-accent-200);
-	--chip-edge-strong: var(--color-accent-500);
-	--chip-ink: var(--color-accent-700);
-}
-
-.chip-edge-highlight {
-	--chip-edge: var(--color-highlight-300);
-	--chip-edge-soft: var(--color-highlight-200);
-	--chip-edge-strong: var(--color-highlight-500);
-	--chip-ink: var(--color-highlight-700);
 }

@@ -1,15 +1,15 @@
 :host {
-	--station-tile-surface: var(--color-primary-200, #e4e4e7);
-	--station-tile-carbon: var(--color-primary-800, #27272a);
-	--station-tile-ink: var(--color-primary-700, #3f3f46);
-	--station-tile-ink-muted: var(--color-primary-600, #52525b);
-	--station-tile-hairline: var(--color-primary-300, #d4d4d8);
-	--station-tile-accent: var(--color-accent-600, #2b7e8f);
-	--station-tile-accent-strong: var(--color-accent-700, #296775);
-	--station-tile-field: var(--color-white, #fff);
-	--station-tile-on-accent: var(--color-white, #fff);
+	--station-tile-surface: var(--color-primary-200);
+	--station-tile-carbon: var(--color-primary-800);
+	--station-tile-ink: var(--color-primary-700);
+	--station-tile-ink-muted: var(--color-primary-600);
+	--station-tile-hairline: var(--color-primary-300);
+	--station-tile-accent: var(--color-accent-600);
+	--station-tile-accent-strong: var(--color-accent-700);
+	--station-tile-field: var(--color-white);
+	--station-tile-on-accent: var(--color-white);
 	--station-tile-swatch-edge: rgb(0 0 0 / 25%);
-	--station-tile-mono: var(--font-mono, var(--font-red-hat-mono, ui-monospace, monospace));
+	--station-tile-mono: var(--font-mono);
 	--station-tile-control-height: 1.6rem;
 	--station-tile-text: 0.6875rem;
 

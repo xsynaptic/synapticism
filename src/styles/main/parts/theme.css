@@ -27,6 +27,9 @@
 	--font-cv: var(--font-aleo-static);
 	--list-style-type-bullet: '• ';
 	--leading-title: 1.08;
+	--color-*: initial;
+	--color-white: #fff;
+	--color-black: #000;
 
 	/* Blue-grey primitive; hex copies in main-site.astro (theme-color) and the OG image element */
 	--color-pale-sky-50: #f9fafb;

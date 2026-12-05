@@ -110,10 +110,6 @@ const anchorUnderlineModes = ['always', 'hover', 'none'] satisfies Array<
 	NonNullable<ComponentProps<typeof Anchor>['underline']>
 >;
 
-const chipEdgeColors = ['primary', 'accent', 'highlight'] satisfies Array<
-	NonNullable<ComponentProps<typeof Chip>['edgeColor']>
->;
-
 const datePresets = Object.values(DatePresetEnum);
 
 const samplePageFirst = createSamplePage(1, 1);
@@ -332,18 +328,11 @@ const sampleOpenGraphCards = await getSampleOpenGraphCards();
 				</div>
 			</Specimen>
 			<Specimen name="chip" source="components/parts/chip.astro">
-				<div class="flex flex-col gap-3">
-					{chipEdgeColors.map((edgeColor) => (
-						<div class="flex flex-wrap items-center gap-x-2 gap-y-3">
-							<span class="w-20 font-mono text-xs text-primary-500">{edgeColor}</span>
-							<Chip edgeColor={edgeColor} href="#chip">
-								Creative Coding
-							</Chip>
-							<Chip count={5} edgeColor={edgeColor} href="#chip">
-								Creative Coding
-							</Chip>
-						</div>
-					))}
+				<div class="flex flex-wrap items-center gap-x-2 gap-y-3">
+					<Chip href="#chip">Creative Coding</Chip>
+					<Chip count={5} href="#chip">
+						Creative Coding
+					</Chip>
 				</div>
 			</Specimen>
 			<Specimen name="chip-row" source="components/parts/chip-row.astro">

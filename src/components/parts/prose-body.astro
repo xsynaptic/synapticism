@@ -10,7 +10,7 @@ const { class: className, frame = 'column', ...props } = Astro.props;
 
 <div
 	class:list={[
-		'prose-base anchor-region',
+		'prose-root anchor-region',
 		frame === 'bleed' ? 'prose-bleed' : 'content-column',
 		className,
 	]}

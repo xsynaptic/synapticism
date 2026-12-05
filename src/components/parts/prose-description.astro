@@ -6,6 +6,6 @@ type Props = HTMLAttributes<'div'>;
 const { class: className, ...props } = Astro.props;
 ---
 
-<div class:list={['prose-base', 'prose-compact', className]} {...props}>
+<div class:list={['prose-root', 'prose-compact', className]} {...props}>
 	<slot />
 </div>

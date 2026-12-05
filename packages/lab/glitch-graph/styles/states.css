@@ -7,6 +7,10 @@
 	background: var(--gg-surface);
 }
 
+html:has(.gg-app[data-fullscreen='true']) {
+	overflow: hidden;
+}
+
 .gg-app[data-fullscreen='true'] .gg-workspace {
 	flex: 1;
 	height: auto;

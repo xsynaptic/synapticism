@@ -114,6 +114,7 @@ const carbonCodeTheme = {
 };
 
 export const expressiveCodeOptions = {
+	cascadeLayer: 'expressive-code',
 	defaultProps: {
 		wrap: false,
 	},
