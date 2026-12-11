@@ -5,7 +5,7 @@ import { deployApp } from '#deploy/deploy-app.ts';
 import { assertDeployAuth, reportDeployConfig, siteUrl } from '#deploy/deploy-config.ts';
 import { runCommand } from '#shared/command.ts';
 
-// A successful `wrangler deploy` is not proof the site answers; fail the run if it doesn't
+// A successful `cf deploy` is not proof the site answers; fail the run if it doesn't
 async function healthCheck() {
 	return withStep(
 		`Health check: ${siteUrl}`,
@@ -31,7 +31,7 @@ async function healthCheck() {
 await runCommand({
 	name: 'deploy-site',
 	options: {
-		'dry-run': { default: false, description: 'Run wrangler without uploading', type: 'boolean' },
+		'dry-run': { default: false, description: 'Run cf deploy without uploading', type: 'boolean' },
 		'skip-build': {
 			default: false,
 			description: 'Deploy the existing dist/; implies --skip-check',

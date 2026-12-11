@@ -1,10 +1,10 @@
 import { log, UserError } from '@xsynaptic/astro-scripts';
 
-// Hardcoded because it never varies; must match `site` in astro.config.ts and the wrangler route
+// Hardcoded because it never varies; must match `site` in astro.config.ts and the domain in cloudflare.config.ts
 export const siteUrl = 'https://synapticism.com/';
 
-// Without these wrangler falls back to its OAuth session, whose refresh needs a browser
-// Not `CLOUDFLARE_API_TOKEN` in `.env`: cf and wrangler read that name from it and would run every command as this token
+// Without these cf falls back to its OAuth session, whose refresh needs a browser
+// Not `CLOUDFLARE_API_TOKEN` in `.env`: cf reads that name from it and would run every command as this token
 const requiredAuthEnv = ['CLOUDFLARE_ACCOUNT_ID', 'CLOUDFLARE_DEPLOY_TOKEN'] as const;
 
 const exampleEnv = [
@@ -13,7 +13,7 @@ const exampleEnv = [
 	'  CLOUDFLARE_DEPLOY_TOKEN=<token with Workers Scripts:Edit and Workers Routes:Edit>',
 ];
 
-export function getWranglerEnv() {
+export function getCloudflareEnv() {
 	return { CLOUDFLARE_API_TOKEN: process.env.CLOUDFLARE_DEPLOY_TOKEN };
 }
 

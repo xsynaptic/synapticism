@@ -3,10 +3,10 @@ import { existsSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { getWranglerEnv } from '#deploy/deploy-config.ts';
+import { getCloudflareEnv } from '#deploy/deploy-config.ts';
 
 // Cloudflare Workers allows 20,000 assets per version and 25 MiB per asset
-// wrangler's own `Read N files` line counts directories too, so it runs ahead of this count
+// cf's own `Read N files` line counts directories too, so it runs ahead of this count
 const fileCountError = 19_500;
 const fileCountWarn = 15_000;
 const assetSizeWarn = 25 * 1024 * 1024;
@@ -34,11 +34,11 @@ export async function deployApp({ dryRun, rootPath }: DeployAppOptions) {
 
 	checkAssetLimits(files);
 
-	// wrangler.jsonc lives at the repo root; run from there so it resolves config + ./dist
+	// cloudflare.config.ts lives at the repo root; run from there so cf resolves it
 	await runSubprocess(
 		dryRun ? 'Deploying to Cloudflare Workers (dry run)' : 'Deploying to Cloudflare Workers',
-		['pnpm', 'exec', 'wrangler', 'deploy', ...(dryRun ? ['--dry-run'] : [])],
-		{ cwd: rootPath, env: getWranglerEnv(), onLine: isWranglerSummaryLine },
+		['pnpm', 'exec', 'cf', 'deploy', distPath, ...(dryRun ? ['--dry-run'] : [])],
+		{ cwd: rootPath, env: getCloudflareEnv(), onLine: isDeploySummaryLine },
 	);
 
 	return { assets: files.length };
@@ -64,9 +64,11 @@ function checkAssetLimits(files: Array<DistFile>) {
 	}
 }
 
-// wrangler has no flag for its per-asset `+ path` lines; `--log-level warn` would take the deploy summary with them
-function isWranglerSummaryLine(line: string) {
-	return !line.startsWith('+ /') && !line.includes('truncating changed assets log');
+// cf has no flag for its per-asset `+ path` lines, which it prints behind a `│` gutter
+function isDeploySummaryLine(line: string) {
+	const text = line.replace(/^[│\s]+/u, '');
+
+	return !text.startsWith('+ /') && !text.includes('truncating changed assets log');
 }
 
 async function readDistFiles(distPath: string): Promise<Array<DistFile>> {

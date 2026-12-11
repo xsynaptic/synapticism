@@ -8,8 +8,7 @@ temp/
 .astro/
 .cache/
 .fallow/
-.wrangler/
-worker-configuration.d.ts
+.cloudflare/
 packages/lab/emoji-picker/data/*.json
 
 # dependencies

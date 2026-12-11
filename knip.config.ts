@@ -7,6 +7,7 @@ export default {
 		'.': {
 			// MDX components are provided to <Content> at render time via renderContent (src/lib/utils/astro.ts)
 			entry: [
+				'cloudflare.config.ts', // loaded by cf, which knip has no plugin for
 				'src/components/mdx/*.astro',
 				'src/dev/inventory/inventory.astro',
 				'src/dev/inventory/inventory-og-image.ts',
@@ -15,7 +16,6 @@ export default {
 				'@astrojs/check', // loaded by `astro check` in lefthook.yml, which knip does not trace to the package
 				'@synapticism/lab', // imported only from MDX in packages/content, which this workspace does not scan
 				'eslint-plugin-jsx-a11y', // peer of eslint-plugin-astro's a11y-strict config; referenced by string, not import
-				'wrangler', // used via wrangler.jsonc + the deploy script (`pnpm exec wrangler deploy`), neither traceable
 			],
 		},
 		'packages/content': {

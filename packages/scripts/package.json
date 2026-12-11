@@ -17,13 +17,13 @@
 		"validate-content": "node ./src/validate-content/index.ts"
 	},
 	"devDependencies": {
-		"@fontsource/aleo": "^5.3.0",
-		"@fontsource/red-hat-text": "^5.3.0",
+		"@fontsource/aleo": "^5.3.1",
+		"@fontsource/red-hat-text": "^5.3.1",
 		"@synapticism/shared": "workspace:*",
 		"@types/react": "^19.3.3",
 		"@xsynaptic/astro-image-pipeline": "^0.17.0",
 		"@xsynaptic/astro-scripts": "^0.18.0",
-		"astro": "^7.4.14",
+		"astro": "^7.5.0",
 		"react": "^19.3.1",
 		"satteri": "^0.11.7",
 		"sharp": "^0.35.6",

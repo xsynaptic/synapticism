@@ -17,7 +17,7 @@ export default getConfig(
 				'**/.astro/**/*',
 				'**/.astro-cache/**/*',
 				'**/.cache/**/*',
-				'**/.wrangler/**/*',
+				'**/.cloudflare/**/*',
 				'**/dist/**/*',
 				'packages/content/{collections,data,media}/**/*',
 				'**/temp/**/*',

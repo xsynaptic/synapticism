@@ -8,7 +8,7 @@ import { runCommand } from '#shared/command.ts';
 await runCommand({
 	name: 'deploy-app',
 	options: {
-		'dry-run': { default: false, description: 'Run wrangler without uploading', type: 'boolean' },
+		'dry-run': { default: false, description: 'Run cf deploy without uploading', type: 'boolean' },
 	},
 	run: async ({ rootPath, values }) => {
 		assertDeployAuth();
